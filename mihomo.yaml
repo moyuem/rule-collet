@@ -15,6 +15,8 @@ proxy-groups:
   - name: 手动选择
     type: select
     include-all: true
+    # 未匹配到节点时拒绝连接，避免默认 COMPATIBLE 回退直连。
+    empty-fallback: REJECT
     icon: https://gcore.jsdelivr.net/gh/shindgewongxj/WHATSINStash@master/icon/select.png
 
   - name: 故障转移
@@ -29,7 +31,6 @@ proxy-groups:
     icon: https://gcore.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Bypass.png
     url: https://cp.cloudflare.com/generate_204
     interval: 180
-    tolerance: 20
     lazy: false
 
   - name: AI
@@ -185,6 +186,8 @@ proxy-groups:
     icon: >-
       https://gcore.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png
     include-all: true
+    # 未匹配到节点时拒绝连接，避免默认 COMPATIBLE 回退直连。
+    empty-fallback: REJECT
     filter: '(?i)^(?!🇭🇰 花云$).*(香港|港|HK|Hong Kong|HongKong|hongkong|🇭🇰)'
     type: url-test
     url: 'https://cp.cloudflare.com/generate_204'
@@ -196,7 +199,9 @@ proxy-groups:
     icon: >-
       https://gcore.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png
     include-all: true
-    filter: "(?i)新加坡|坡|狮城|SG|Singapore|\U0001F1F8\U0001F1EC"
+    # 未匹配到节点时拒绝连接，避免默认 COMPATIBLE 回退直连。
+    empty-fallback: REJECT
+    filter: "(?i)新加坡|坡|狮城|(?<![A-Za-z])SG(?![A-Za-z])|Singapore|\U0001F1F8\U0001F1EC"
     type: url-test
     url: 'https://cp.cloudflare.com/generate_204'
     interval: 60
@@ -206,7 +211,9 @@ proxy-groups:
   - name: 日本节点
     icon: 'https://gcore.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png'
     include-all: true
-    filter: "(?i)日本|东京|大阪|泉日|沪日|深日|JP|Japan|\U0001F1EF\U0001F1F5"
+    # 未匹配到节点时拒绝连接，避免默认 COMPATIBLE 回退直连。
+    empty-fallback: REJECT
+    filter: "(?i)日本|东京|大阪|泉日|沪日|深日|(?<![A-Za-z])JP(?![A-Za-z])|Japan|\U0001F1EF\U0001F1F5"
     type: url-test
     url: 'https://cp.cloudflare.com/generate_204'
     interval: 60
@@ -217,7 +224,9 @@ proxy-groups:
     icon: >-
       https://gcore.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png
     include-all: true
-    filter: "(?i)美国|美|US|United States|\U0001F1FA\U0001F1F8"
+    # 未匹配到节点时拒绝连接，避免默认 COMPATIBLE 回退直连。
+    empty-fallback: REJECT
+    filter: "(?i)美国|美|(?<![A-Za-z])US(?![A-Za-z])|United States|\U0001F1FA\U0001F1F8"
     type: url-test
     url: 'https://cp.cloudflare.com/generate_204'
     interval: 60
@@ -227,7 +236,9 @@ proxy-groups:
   - name: 台湾节点
     icon: 'https://gcore.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png'
     include-all: true
-    filter: "(?i)台|Seednet|Hinet|TW|Taiwan|Dada|Tbc|\U0001F1F9\U0001F1FC"
+    # 未匹配到节点时拒绝连接，避免默认 COMPATIBLE 回退直连。
+    empty-fallback: REJECT
+    filter: "(?i)台|Seednet|Hinet|(?<![A-Za-z])TW(?![A-Za-z])|Taiwan|Dada|Tbc|\U0001F1F9\U0001F1FC"
     type: url-test
     url: 'https://cp.cloudflare.com/generate_204'
     interval: 60
@@ -238,7 +249,9 @@ proxy-groups:
     icon: >-
       https://gcore.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/European_Union.png
     include-all: true
-    filter: "(?i)德国|德|法国|法|英國|英国|英|荷兰|荷|義大利|意大利|義|意|German|Germany|France|French|UK|United Kingdom|Britain|British|England|Netherlands|Dutch|Italy|Italian|\U0001F1E9\U0001F1EA|\U0001F1EB\U0001F1F7|\U0001F1EC\U0001F1E7|\U0001F1F3\U0001F1F1|\U0001F1EE\U0001F1F9"
+    # 未匹配到节点时拒绝连接，避免默认 COMPATIBLE 回退直连。
+    empty-fallback: REJECT
+    filter: "(?i)德国|德|法国|法|英國|英国|英|荷兰|荷|義大利|意大利|義|意|German|Germany|France|French|(?<![A-Za-z])UK(?![A-Za-z])|United Kingdom|Britain|British|England|Netherlands|Dutch|Italy|Italian|\U0001F1E9\U0001F1EA|\U0001F1EB\U0001F1F7|\U0001F1EC\U0001F1E7|\U0001F1F3\U0001F1F1|\U0001F1EE\U0001F1F9"
     type: url-test
     url: 'https://cp.cloudflare.com/generate_204'
     interval: 60
@@ -280,26 +293,18 @@ rule-providers:
   google:
     type: http
     format: mrs
+    behavior: domain
+    url: >-
+      https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.mrs
+    path: ./ruleset/google-domain.mrs
+    interval: 86400
+  google-ip:
+    type: http
+    format: mrs
     behavior: ipcidr
     url: >-
      https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/google.mrs
-    path: ./ruleset/google.mrs
-    interval: 86400
-  geolocation-cn:
-    type: http
-    format: mrs
-    behavior: domain
-    url: >-
-      https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/geolocation-cn.mrs
-    path: ./ruleset/geolocation-cn.mrs
-    interval: 86400
-  cn:
-    type: http
-    format: mrs
-    behavior: ipcidr
-    url: >-
-      https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/cn.mrs
-    path: ./ruleset/cn.mrs
+    path: ./ruleset/google-ip.mrs
     interval: 86400
   github:
     type: http
@@ -487,10 +492,18 @@ rule-providers:
   telegram:
     type: http
     format: mrs
+    behavior: domain
+    url: >-
+      https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.mrs
+    path: ./ruleset/telegram-domain.mrs
+    interval: 86400
+  telegram-ip:
+    type: http
+    format: mrs
     behavior: ipcidr
     url: >-
       https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/telegram.mrs
-    path: ./ruleset/telegram.mrs
+    path: ./ruleset/telegram-ip.mrs
     interval: 86400
   Crypto:
     type: http
@@ -508,13 +521,18 @@ rule-providers:
     path: ./ruleset/Pcdn_block.yaml
     interval: 86400
 rules:
+  # 内网域名优先；IP 规则不主动解析域名，避免提前触发 DNS 查询。
+  - GEOSITE,PRIVATE,DIRECT
+  - GEOIP,PRIVATE,DIRECT,no-resolve
   - RULE-SET,category-ads-all,广告拦截
   - RULE-SET,Pcdn_cn,广告拦截
   - RULE-SET,category-ai-!cn,AI
   - RULE-SET,bilibili,Bilibili
   - RULE-SET,SteamFix,DIRECT
   - RULE-SET,youtube,YouTube
-  - RULE-SET,google,Google,no-resolve
+  - DOMAIN,services.googleapis.cn,Google
+  - RULE-SET,google,Google
+  - RULE-SET,telegram,Telegram
   - RULE-SET,github,选择代理
   - RULE-SET,gitlab,选择代理
   - GEOSITE,MICROSOFT@CN,DIRECT
@@ -527,9 +545,6 @@ rules:
   - RULE-SET,Crypto,Crypto
   - RULE-SET,emby,Emby
   - RULE-SET,spotify,Spotify
-  - DOMAIN,services.googleapis.cn,选择代理
-  - GEOIP,PRIVATE,DIRECT
-  - GEOSITE,PRIVATE,DIRECT
   - DOMAIN-SUFFIX,tohu.cloud,DIRECT
 
   # 流媒体
@@ -547,7 +562,9 @@ rules:
   - RULE-SET,dropbox,选择代理
 
   - RULE-SET,geolocation-!cn,选择代理
-  - RULE-SET,telegram,Telegram,no-resolve
+  # 域名专用分流在前，IP 规则仅补充分流已有真实目标 IP 的连接。
+  - RULE-SET,google-ip,Google,no-resolve
+  - RULE-SET,telegram-ip,Telegram,no-resolve
   - GEOSITE,CN,DIRECT
   - GEOIP,CN,DIRECT
   - MATCH,选择代理
