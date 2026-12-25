@@ -3,7 +3,6 @@ proxy-groups:
     icon: 'https://gcore.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Proxy.png'
     type: select
     include-all: true
-    filter: '(?i)Forztn|Seednet|Hinet'
     proxies:
       - 落地节点
       - 前置中转
@@ -47,7 +46,6 @@ proxy-groups:
   - name: AI
     type: select
     include-all: true
-    filter: '(?i)Forztn|Seednet|Hinet'
     proxies:
       - 选择代理
       - 落地节点
@@ -58,7 +56,6 @@ proxy-groups:
   - name: Telegram
     type: select
     include-all: true
-    filter: '(?i)Forztn|Seednet|Hinet'
     proxies:
       - 选择代理
       - 落地节点
@@ -69,7 +66,6 @@ proxy-groups:
   - name: YouTube
     type: select
     include-all: true
-    filter: '(?i)Forztn|Seednet|Hinet'
     proxies:
       - 选择代理
       - 落地节点
@@ -80,7 +76,6 @@ proxy-groups:
   - name: SocialMedia
     type: select
     include-all: true
-    filter: '(?i)Forztn|Seednet|Hinet'
     proxies:
       - 选择代理
       - 落地节点
@@ -91,7 +86,6 @@ proxy-groups:
   - name: Bilibili
     type: select
     include-all: true
-    filter: '(?i)Forztn|Seednet|Hinet'
     proxies:
       - DIRECT
       - 选择代理
@@ -103,7 +97,6 @@ proxy-groups:
   - name: 流媒体
     type: select
     include-all: true
-    filter: '(?i)Forztn|Seednet|Hinet'
     proxies:
       - 选择代理
       - 落地节点
@@ -114,7 +107,6 @@ proxy-groups:
   - name: Emby
     type: select
     include-all: true
-    filter: '(?i)Forztn|Seednet|Hinet'
     proxies:
       - 选择代理
       - 落地节点
@@ -126,7 +118,6 @@ proxy-groups:
   - name: Google
     type: select
     include-all: true
-    filter: '(?i)Forztn|Seednet|Hinet'
     proxies:
       - 选择代理
       - 落地节点
@@ -137,7 +128,6 @@ proxy-groups:
   - name: Spotify
     type: select
     include-all: true
-    filter: '(?i)Forztn|Seednet|Hinet'
     proxies:
       - 选择代理
       - 落地节点
@@ -148,7 +138,6 @@ proxy-groups:
   - name: TikTok
     type: select
     include-all: true
-    filter: '(?i)Forztn|Seednet|Hinet'
     proxies:
       - 选择代理
       - 落地节点
@@ -160,7 +149,6 @@ proxy-groups:
     icon: 'https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Bahamut.png'
     type: select
     include-all: true
-    filter: '(?i)Forztn|Seednet|Hinet'
     proxies:
       - 落地节点
       - 选择代理
@@ -170,7 +158,6 @@ proxy-groups:
   - name: Crypto
     type: select
     include-all: true
-    filter: '(?i)Forztn|Seednet|Hinet'
     proxies:
       - 选择代理
       - 落地节点
