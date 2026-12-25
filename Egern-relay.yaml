@@ -1,0 +1,329 @@
+ipv6: true
+allow_external_connections: false
+vif_only: true
+hide_vpn_icon: false
+hijack_dns:
+- '*:53'
+geoip_db_url: https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country.mmdb
+asn_db_url: https://raw.githubusercontent.com/Loyalsoldier/geoip/release/GeoLite2-ASN.mmdb
+proxy_latency_test_url: https://1.1.1.1/generate_204
+direct_latency_test_url: http://connectivitycheck.platform.hicloud.com/generate_204
+compat_route: true
+dns:
+  bootstrap:
+  - system
+  upstreams:
+    Domestic-DNS:
+    - 223.5.5.5
+    - 119.29.29.29
+  forward:
+  - domain_wildcard:
+      match: '*'
+      value: Domestic-DNS
+  hosts:
+    iosapps.itunes.apple.com:
+    - iosapps.itunes.apple.com.download.ks-cdn.com
+policy_groups:
+- external:
+    name: 手动选择
+    type: select
+    # 填写 Sub-Store 组合订阅（test + 自建）的 Egern 链接
+    urls:
+    update_interval: 86400
+    icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/02ProxySoftLogo/Egern.png
+    hidden: false
+- external:
+    name: 前置中转
+    type: select
+    # 填写 Sub-Store 单条订阅（test 机场）的 Egern 链接，天然不含落地节点避免环路
+    urls:
+    update_interval: 86400
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Relay.png
+    hidden: false
+- select:
+    name: 落地节点
+    policies:
+    - 手动选择
+    flatten: true
+    filter: (?i)Forztn|Seednet|Hinet
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Home.png
+    hidden: false
+- select:
+    name: 国外网站
+    policies:
+    - 落地节点
+    - 前置中转
+    - 手动选择
+    flatten: false
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png
+    hidden: false
+- select:
+    name: 国际媒体
+    policies:
+    - 国外网站
+    - 落地节点
+    - 前置中转
+    - 手动选择
+    flatten: false
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png
+    hidden: false
+- select:
+    name: 微软服务
+    policies:
+    - 国外网站
+    - 落地节点
+    - 前置中转
+    - 手动选择
+    flatten: false
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png
+    hidden: false
+- select:
+    name: 谷歌服务
+    policies:
+    - 国外网站
+    - 落地节点
+    - 前置中转
+    - 手动选择
+    flatten: false
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png
+    hidden: false
+- select:
+    name: Meta
+    policies:
+    - 国外网站
+    - 落地节点
+    - 前置中转
+    - 手动选择
+    flatten: false
+    icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/meta.png
+    hidden: false
+- select:
+    name: Telegram
+    policies:
+    - 国外网站
+    - 落地节点
+    - 前置中转
+    - 手动选择
+    flatten: false
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png
+    hidden: false
+- select:
+    name: Twitter
+    policies:
+    - 国外网站
+    - 落地节点
+    - 前置中转
+    - 手动选择
+    flatten: false
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Twitter.png
+    hidden: false
+- select:
+    name: TikTok
+    policies:
+    - 国外网站
+    - 落地节点
+    - 前置中转
+    - 手动选择
+    flatten: false
+    icon: https://gcore.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/TikTok.png
+    hidden: false
+- select:
+    name: Spotify
+    policies:
+    - 国外网站
+    - 落地节点
+    - 前置中转
+    - 手动选择
+    flatten: false
+    icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/spotify(green).png
+    hidden: false
+- select:
+    name: AI
+    policies:
+    - 国外网站
+    - 落地节点
+    - 前置中转
+    - 手动选择
+    flatten: false
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/OpenAI.png
+    hidden: false
+- select:
+    name: Crypto
+    policies:
+    - 国外网站
+    - 落地节点
+    - 前置中转
+    - 手动选择
+    flatten: false
+    icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Cryptocurrency_3.png
+    hidden: false
+- select:
+    name: Bahamut
+    policies:
+    - 落地节点
+    - 国外网站
+    - 前置中转
+    - 手动选择
+    flatten: false
+    icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Bahamut.png
+    hidden: false
+- select:
+    name: Emby
+    policies:
+    - DIRECT
+    - 国外网站
+    - 落地节点
+    - 前置中转
+    - 手动选择
+    flatten: false
+    icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/emby.png
+    hidden: false
+- select:
+    name: 兜底分流
+    policies:
+    - 国外网站
+    - 落地节点
+    - 前置中转
+    - 手动选择
+    flatten: false
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png
+    hidden: false
+rules:
+- rule_set:
+    match: https://raw.githubusercontent.com/Repcz/Tool/refs/heads/X/Surge/Rules/Direct.list
+    policy: DIRECT
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/refs/heads/X/Surge/Rules/Ads_EasyListChina.list
+    policy: REJECT-DROP
+    disabled: true
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/refs/heads/X/Surge/Rules/Ads_EasyListPrivacy.list
+    policy: REJECT-DROP
+    disabled: true
+- rule_set:
+    match: https://raw.githubusercontent.com/Repcz/Tool/refs/heads/X/Surge/Rules/Ads_SukkaW.list
+    policy: REJECT-DROP
+    disabled: false
+- rule_set:
+    match: https://raw.githubusercontent.com/Repcz/Tool/X/Egern/Rules/AI.yaml
+    policy: AI
+    disabled: false
+- rule_set:
+    name: Spotify
+    match: https://raw.githubusercontent.com/moyuem/rule-collet/refs/heads/main/Spotify.yaml
+    policy: Spotify
+    disabled: false
+- rule_set:
+    match: https://raw.githubusercontent.com/moyuem/rule-collet/refs/heads/main/egern/emby.yaml
+    policy: Emby
+    disabled: false
+- rule_set:
+    name: Meta
+    match: https://raw.githubusercontent.com/moyuem/rule-collet/refs/heads/main/Meta.yaml
+    policy: Meta
+    disabled: false
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Github.yaml
+    policy: 微软服务
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/OneDrive.yaml
+    policy: 微软服务
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Microsoft.yaml
+    policy: 微软服务
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/YouTube.yaml
+    policy: 谷歌服务
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Google.yaml
+    policy: 谷歌服务
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Telegram.yaml
+    policy: Telegram
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Twitter.yaml
+    policy: Twitter
+- rule_set:
+    match: https://raw.githubusercontent.com/moyuem/rule-collet/refs/heads/main/egern/Crypto.yaml
+    policy: Crypto
+    disabled: false
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Bahamut.yaml
+    policy: Bahamut
+    disabled: false
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Disney.yaml
+    policy: 国际媒体
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/HBO.yaml
+    policy: 国际媒体
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Netflix.yaml
+    policy: 国际媒体
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Spotify.yaml
+    policy: 国际媒体
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/PrimeVideo.yaml
+    policy: 国际媒体
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/TikTok.yaml
+    policy: TikTok
+- rule_set:
+    match: https://raw.githubusercontent.com/moyuem/rule-collet/refs/heads/main/egern/proxy.yaml
+    policy: 国外网站
+    disabled: false
+- rule_set:
+    match: https://raw.githubusercontent.com/Repcz/Tool/refs/heads/X/Surge/Rules/AppleCN.list
+    policy: DIRECT
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/AppleServers.yaml
+    policy: 国外网站
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Lan.yaml
+    policy: DIRECT
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/refs/heads/X/Surge/Rules/ChinaIP.list
+    policy: DIRECT
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/refs/heads/X/Surge/Rules/ChinaDomain.list
+    policy: DIRECT
+- geoip:
+    match: CN
+    policy: DIRECT
+- default:
+    policy: 兜底分流
+mitm:
+  
+modules:
+- url: qq
+  enabled: false
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/%E8%99%8E%E6%89%91%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/%E5%B9%BF%E5%91%8A%E5%B9%B3%E5%8F%B0%E6%8B%A6%E6%88%AA%E5%99%A8.beta.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/HTTPDNS%E6%8B%A6%E6%88%AA%E5%99%A8.beta.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/%E7%95%AA%E8%8C%84%E5%B0%8F%E8%AF%B4%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/%E4%BB%80%E4%B9%88%E5%80%BC%E5%BE%97%E4%B9%B0%E5%8E%BB%E5%B9%BF%E5%91%8A.beta.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/%E4%BA%AC%E4%B8%9C%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/%E8%8F%9C%E9%B8%9F%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Official/%E8%B5%B7%E7%82%B9%E4%B8%AD%E6%96%87%E5%8E%BB%E5%B9%BF%E5%91%8A.official.sgmodule
+  enabled: true
+- url: https://github.com/NSRingo/WeatherKit/releases/latest/download/iRingo.WeatherKit.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Official/%E8%8A%82%E7%82%B9%E6%B5%8B%E9%80%9F.official.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Official/%E8%B4%B4%E5%90%A7%E5%8E%BB%E5%B9%BF%E5%91%8A.official.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Official/%E6%8B%A6%E6%88%AAHTTPDNS.official.sgmodule
+  enabled: false
+- name: blibili去广告
+  url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Official/哔哩哔哩去广告.official.sgmodule
+  enabled: true
+- url: https://github.com/Repcz/Tool/raw/X/Egern/Module/YouTube.yaml
+  enabled: false
