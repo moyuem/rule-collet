@@ -9,17 +9,70 @@ asn_db_url: https://raw.githubusercontent.com/Loyalsoldier/geoip/release/GeoLite
 proxy_latency_test_url: https://1.1.1.1/generate_204
 direct_latency_test_url: http://connectivitycheck.platform.hicloud.com/generate_204
 compat_route: true
+bypass_tunnel_proxy:
+- '*.local'
+- '*.lan'
+- '192.168.0.0/16'
+- '10.0.0.0/8'
+- '172.16.0.0/12'
+- '127.0.0.0/8'
+real_ip_domains:
+- '*.lan'
+- '*.local'
+- '*.localhost'
+- localhost
+- '*.push.apple.com'
+- 'time.*.com'
+- 'ntp.*.com'
+- '*.pool.ntp.org'
+- 'stun.*.*'
+- 'stun.*.*.*'
+- captive.apple.com
+- connectivitycheck.gstatic.com
+- connectivitycheck.platform.hicloud.com
 dns:
   bootstrap:
   - system
+  - 223.5.5.5
+  - 119.29.29.29
+  proxy_nameservers:
+  - https://223.5.5.5/dns-query
+  - https://120.53.53.53/dns-query
   upstreams:
     Domestic-DNS:
-    - 223.5.5.5
-    - 119.29.29.29
+    - https://223.5.5.5/dns-query
+    - https://120.53.53.53/dns-query
+    Foreign-DNS:
+    - https://1.1.1.1/dns-query
+    - https://8.8.8.8/dns-query
   forward:
   - domain_wildcard:
-      match: '*'
+      match: '*.lan'
+      value: bootstrap
+  - domain_wildcard:
+      match: '*.local'
+      value: bootstrap
+  - domain_wildcard:
+      match: '*.localhost'
+      value: bootstrap
+  - domain_suffix:
+      match: cn
       value: Domestic-DNS
+  - proxy_rule_set:
+      match: https://raw.githubusercontent.com/Repcz/Tool/refs/heads/X/Surge/Rules/Direct.list
+      value: Domestic-DNS
+      update_interval: 86400
+  - proxy_rule_set:
+      match: https://raw.githubusercontent.com/Repcz/Tool/refs/heads/X/Surge/Rules/AppleCN.list
+      value: Domestic-DNS
+      update_interval: 86400
+  - proxy_rule_set:
+      match: https://github.com/Repcz/Tool/raw/refs/heads/X/Surge/Rules/ChinaDomain.list
+      value: Domestic-DNS
+      update_interval: 86400
+  - domain_wildcard:
+      match: '*'
+      value: Foreign-DNS
   hosts:
     iosapps.itunes.apple.com:
     - iosapps.itunes.apple.com.download.ks-cdn.com
@@ -149,6 +202,9 @@ policy_groups:
     hidden: false
 rules:
 - rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Lan.yaml
+    policy: DIRECT
+- rule_set:
     match: https://raw.githubusercontent.com/Repcz/Tool/refs/heads/X/Surge/Rules/Direct.list
     policy: DIRECT
 - rule_set:
@@ -239,13 +295,10 @@ rules:
     match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/AppleServers.yaml
     policy: 国外网站
 - rule_set:
-    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Lan.yaml
+    match: https://github.com/Repcz/Tool/raw/refs/heads/X/Surge/Rules/ChinaDomain.list
     policy: DIRECT
 - rule_set:
     match: https://github.com/Repcz/Tool/raw/refs/heads/X/Surge/Rules/ChinaIP.list
-    policy: DIRECT
-- rule_set:
-    match: https://github.com/Repcz/Tool/raw/refs/heads/X/Surge/Rules/ChinaDomain.list
     policy: DIRECT
 - geoip:
     match: CN
