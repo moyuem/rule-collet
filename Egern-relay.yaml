@@ -77,12 +77,12 @@ dns:
     iosapps.itunes.apple.com:
     - iosapps.itunes.apple.com.download.ks-cdn.com
 policy_groups:
-- external:
+- select:
     name: 手动选择
-    type: select
-    # 填写包含前置与落地节点的组合订阅链接
-    urls: []
-    update_interval: 86400
+    policies:
+    - 落地节点
+    - 前置中转
+    flatten: true
     icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/02ProxySoftLogo/Egern.png
     hidden: false
 - external:
@@ -93,95 +93,108 @@ policy_groups:
     update_interval: 86400
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Relay.png
     hidden: false
-- select:
+- external:
     name: 落地节点
-    policies:
-    - 手动选择
-    flatten: true
+    type: select
+    # 填写落地订阅或组合订阅链接，自动筛选落地节点
+    urls: []
     filter: (?i)Forztn|Seednet|Hinet
+    update_interval: 86400
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Home.png
     hidden: false
 - select:
     name: 国外网站
     policies:
-    - 手动选择
+    - 落地节点
+    - 前置中转
     flatten: true
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png
     hidden: false
 - select:
     name: 国际媒体
     policies:
-    - 手动选择
+    - 落地节点
+    - 前置中转
     flatten: true
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png
     hidden: false
 - select:
     name: 微软服务
     policies:
-    - 手动选择
+    - 落地节点
+    - 前置中转
     flatten: true
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png
     hidden: false
 - select:
     name: 谷歌服务
     policies:
-    - 手动选择
+    - 落地节点
+    - 前置中转
     flatten: true
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png
     hidden: false
 - select:
     name: Meta
     policies:
-    - 手动选择
+    - 落地节点
+    - 前置中转
     flatten: true
     icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/meta.png
     hidden: false
 - select:
     name: Telegram
     policies:
-    - 手动选择
+    - 落地节点
+    - 前置中转
     flatten: true
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png
     hidden: false
 - select:
     name: Twitter
     policies:
-    - 手动选择
+    - 落地节点
+    - 前置中转
     flatten: true
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Twitter.png
     hidden: false
 - select:
     name: TikTok
     policies:
-    - 手动选择
+    - 落地节点
+    - 前置中转
     flatten: true
     icon: https://gcore.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/TikTok.png
     hidden: false
 - select:
     name: Spotify
     policies:
-    - 手动选择
+    - 落地节点
+    - 前置中转
     flatten: true
     icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/spotify(green).png
     hidden: false
 - select:
     name: AI
     policies:
-    - 手动选择
+    - 落地节点
+    - 前置中转
     flatten: true
     icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/OpenAI.png
     hidden: false
 - select:
     name: Crypto
     policies:
-    - 手动选择
+    - 落地节点
+    - 前置中转
     flatten: true
     icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Cryptocurrency_3.png
     hidden: false
 - select:
     name: Bahamut
     policies:
-    - 手动选择
+    - 落地节点
+    - 前置中转
     flatten: true
     icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Bahamut.png
     hidden: false
@@ -189,14 +202,16 @@ policy_groups:
     name: Emby
     policies:
     - DIRECT
-    - 手动选择
+    - 落地节点
+    - 前置中转
     flatten: true
     icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/emby.png
     hidden: false
 - select:
     name: 兜底分流
     policies:
-    - 手动选择
+    - 落地节点
+    - 前置中转
     flatten: true
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png
     hidden: false
