@@ -96,9 +96,8 @@ policy_groups:
 - external:
     name: 落地节点
     type: select
-    # 填写落地订阅或组合订阅链接，自动筛选落地节点
+    # 填写落地或其他节点的订阅链接，不做过滤保留全部节点
     urls: []
-    filter: (?i)Forztn|Seednet|Hinet
     update_interval: 86400
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Home.png
     hidden: false
