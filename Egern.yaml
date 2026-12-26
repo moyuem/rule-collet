@@ -80,7 +80,7 @@ policy_groups:
 - external:
     name: 手动选择
     type: select
-    urls:
+    urls: []
     update_interval: 86400
     icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/Egern.png
     hidden: false
@@ -367,7 +367,6 @@ rules:
     policy: 兜底分流
 mitm:
   enabled: true
-  ca_p12: 
 http_captures:
   includes:
   - '*'
