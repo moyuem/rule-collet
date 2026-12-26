@@ -12,7 +12,7 @@ proxy-groups:
   - name: 前置中转
     type: select
     include-all: true
-    # 排除自建落地节点，避免链式代理循环依赖。
+    # 排除落地节点，避免链式代理循环依赖。
     exclude-filter: '(?i)Forztn|Seednet|Hinet'
     # 未匹配到节点时拒绝连接，避免默认 COMPATIBLE 回退直连。
     empty-fallback: REJECT

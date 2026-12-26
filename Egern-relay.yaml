@@ -80,7 +80,7 @@ policy_groups:
 - external:
     name: 手动选择
     type: select
-    # 填写 Sub-Store 组合订阅（test + 自建）的 Egern 链接
+    # 填写包含前置与落地节点的组合订阅链接
     urls:
     update_interval: 86400
     icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/02ProxySoftLogo/Egern.png
@@ -88,7 +88,7 @@ policy_groups:
 - external:
     name: 前置中转
     type: select
-    # 填写 Sub-Store 单条订阅（test 机场）的 Egern 链接，天然不含落地节点避免环路
+    # 填写仅包含前置中转节点的订阅链接，避免包含落地节点导致环路
     urls:
     update_interval: 86400
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Relay.png
